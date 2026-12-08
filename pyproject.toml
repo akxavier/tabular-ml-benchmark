@@ -1,0 +1,32 @@
+[project]
+name = "02-tabular-ml-benchmark"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Aadharsh K Xavier", email = "aadharshkxavier@gmail.com" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "optuna>=5.1.0",
+    "scikit-learn>=1.9.1",
+    "shap>=0.54.1",
+    "tensorflow>=2.22.0",
+    "xgboost>=3.4.1",
+]
+
+[project.scripts]
+02-tabular-ml-benchmark = "_02_tabular_ml_benchmark:main"
+
+[tool.uv.build-backend]
+module-name = "_02_tabular_ml_benchmark"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.7",
+]
