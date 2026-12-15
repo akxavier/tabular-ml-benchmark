@@ -1,0 +1,24 @@
+{
+    // Disable GitHub Copilot inline completions
+    "github.copilot.enable": {
+        "*": false
+    },
+
+    // Disable Copilot next-edit suggestions
+    "github.copilot.nextEditSuggestions.enabled": false,
+
+    // Keep traditional IntelliSense
+    "editor.quickSuggestions": {
+
+        "other": true,
+        "comments": false,
+        "strings": false
+    },
+
+    "editor.parameterHints.enabled": true,
+    "editor.suggestOnTriggerCharacters": true,
+
+    // Prevent Tab from accepting generic completions
+    "editor.tabCompletion": "off",
+    "editor.quickSuggestionsDelay": 10
+}

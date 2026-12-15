@@ -1,10 +1,10 @@
 [project]
-name = "02-tabular-ml-benchmark"
+name = "ml_benchmark"
 version = "0.1.0"
-description = "Add your description here"
+description = "Benchmark different ML models and tabulate their performances"
 readme = "README.md"
 authors = [
-    { name = "Aadharsh K Xavier", email = "aadharshkxavier@gmail.com" }
+    { name = "Aadharsh K Xavier", email = "aadharsh.xavier.work@gmail.com" }
 ]
 requires-python = ">=3.12,<3.13"
 dependencies = [
@@ -20,10 +20,10 @@ dependencies = [
 ]
 
 [project.scripts]
-02-tabular-ml-benchmark = "_02_tabular_ml_benchmark:main"
+ml_benchmark = "ml_benchmark:main"
 
 [tool.uv.build-backend]
-module-name = "_02_tabular_ml_benchmark"
+module-name = "ml_benchmark"
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
