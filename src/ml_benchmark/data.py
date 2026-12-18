@@ -10,7 +10,7 @@ def load_adult_census_data():
         df_train = pd.read_csv(TRAIN_PATH)
         df_test = pd.read_csv(TEST_PATH, skiprows=[1])
     except Exception as e:
-        raise(f"Error loading dataset: {e}")
+        print(f"Error loading dataset: {e}")
     
     X_train = df_train.drop(columns=["Target"])
     X_test = df_test.drop(columns=["Target"])

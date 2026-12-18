@@ -1,0 +1,25 @@
+from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.compose import ColumnTransformer
+
+def column_transformer(num_cols, cat_cols):
+    try:
+        numerical_pipeline = Pipeline([
+            ("imputer", SimpleImputer(strategy="median")),
+            ("scaler", StandardScaler()),
+        ])
+        
+        categorical_pipeline = Pipeline([
+            ("imputer", SimpleImputer(strategy="constant", fill_value="Unknown")),
+            ("encoder", OneHotEncoder(handle_unknown="ignore"))
+        ])
+        
+        preprocessor = ColumnTransformer([
+            ("num", numerical_pipeline, num_cols),
+            ("cat", categorical_pipeline, cat_cols),
+        ])
+        
+        return preprocessor
+    except Exception as e:
+        print("Error creating ColumnTransformer Pipeline: ", e)
