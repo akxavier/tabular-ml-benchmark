@@ -10,8 +10,9 @@ def load_adult_census_data():
         df_train = pd.read_csv(TRAIN_PATH)
         df_test = pd.read_csv(TEST_PATH, skiprows=[1])
     except Exception as e:
-        print(f"Error loading dataset: {e}")
+        raise RuntimeError(f"Error loading dataset: {e}")
     
+    # split features and targets
     X_train = df_train.drop(columns=["Target"])
     X_test = df_test.drop(columns=["Target"])
     
@@ -26,6 +27,7 @@ def load_adult_census_data():
         lambda col: col.str.strip()
     )
     
+    # map target values to 0 and 1
     y_train = df_train["Target"].str.strip().map({
         "<=50K": 0,
         ">50K": 1,

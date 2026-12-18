@@ -5,6 +5,9 @@ from sklearn.compose import ColumnTransformer
 
 def column_transformer(num_cols, cat_cols):
     try:
+        if num_cols is None or cat_cols is None:
+            raise ValueError("num_cols and cat_cols are required.")
+        
         numerical_pipeline = Pipeline([
             ("imputer", SimpleImputer(strategy="median")),
             ("scaler", StandardScaler()),
@@ -22,4 +25,4 @@ def column_transformer(num_cols, cat_cols):
         
         return preprocessor
     except Exception as e:
-        print("Error creating ColumnTransformer Pipeline: ", e)
+        raise RuntimeError(f"Error creating ColumnTransformer Pipeline: {e}")

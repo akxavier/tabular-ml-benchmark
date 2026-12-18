@@ -12,6 +12,13 @@ SCORING = {
 }
 
 def cross_validation_score(model, X_train, y_train):
+    if model is None:
+        raise ValueError("model is required.")
+    if X_train is None or y_train is None:
+        raise ValueError("X_train and y_train are required.")
+    if len(X_train) != len(y_train):
+        raise ValueError("X_train and y_train must contain the same number of rows.")
+    
     cv = StratifiedKFold(
         n_splits=5,
         shuffle=True,
