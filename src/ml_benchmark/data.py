@@ -8,12 +8,23 @@ TEST_PATH = DATA_DIR / "adult_test.csv"
 def load_adult_census_data():
     try:
         df_train = pd.read_csv(TRAIN_PATH)
-        df_test = pd.read_csv(TEST_PATH)
+        df_test = pd.read_csv(TEST_PATH, skiprows=[1])
     except Exception as e:
         raise(f"Error loading dataset: {e}")
     
     X_train = df_train.drop(columns=["Target"])
     X_test = df_test.drop(columns=["Target"])
+    
+    # remove leading and trailing whitespaces from categorical columns
+    cat_cols = X_train.select_dtypes(include=["str", "object"]).columns
+    
+    X_train[cat_cols] = X_train[cat_cols].apply(
+        lambda col: col.str.strip()
+    )
+    
+    X_test[cat_cols] = X_test[cat_cols].apply(
+        lambda col: col.str.strip()
+    )
     
     y_train = df_train["Target"].str.strip().map({
         "<=50K": 0,
