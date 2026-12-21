@@ -11,7 +11,7 @@ SCORING = {
     "pr_auc": "average_precision",
 }
 
-def cross_validation_score(model, X_train, y_train):
+def cross_validation_score(model, X_train, y_train, random_state=SEED):
     if model is None:
         raise ValueError("model is required.")
     if X_train is None or y_train is None:
@@ -22,7 +22,7 @@ def cross_validation_score(model, X_train, y_train):
     cv = StratifiedKFold(
         n_splits=5,
         shuffle=True,
-        random_state=SEED
+        random_state=random_state
     )
     
     scores = cross_validate(
