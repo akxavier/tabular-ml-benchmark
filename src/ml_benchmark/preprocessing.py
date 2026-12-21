@@ -3,15 +3,21 @@ from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.compose import ColumnTransformer
 
-def column_transformer(num_cols, cat_cols):
+def column_transformer(num_cols, cat_cols, scale=True):
     try:
         if num_cols is None or cat_cols is None:
             raise ValueError("num_cols and cat_cols are required.")
         
-        numerical_pipeline = Pipeline([
+        numerical_steps = [
             ("imputer", SimpleImputer(strategy="median")),
-            ("scaler", StandardScaler()),
-        ])
+        ]
+        
+        if scale:
+            numerical_steps.append(
+                ("scaler", StandardScaler())
+            )
+            
+        numerical_pipeline = Pipeline(numerical_steps)
         
         categorical_pipeline = Pipeline([
             ("imputer", SimpleImputer(strategy="constant", fill_value="Unknown")),
