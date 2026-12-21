@@ -37,6 +37,10 @@ def cross_validation_score(model, X_train, y_train, random_state=SEED):
     
     # print cross-val scores
     df = pd.DataFrame(scores)
-    print(df.filter(like="test_").agg(["mean", "std"]).T)
+    print(
+        df.filter(
+            regex="^(train|test)_"
+        ).agg(["mean", "std"]).T
+    )
     
     return scores
