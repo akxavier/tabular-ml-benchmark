@@ -5,8 +5,15 @@ from sklearn.pipeline import Pipeline
 from xgboost import XGBClassifier
 from ml_benchmark.preprocessing import column_transformer
 from ml_benchmark.data import load_adult_census_data
+import os, json, csv
+from pathlib import Path
 
 SEED = 42
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+
+RESULTS_DIR = PROJECT_ROOT / "results"
+RESULTS_DIR.mkdir(exist_ok=True)
 
 X_train, _, y_train, _ = load_adult_census_data()
 
@@ -80,3 +87,45 @@ def objective(trial):
     trial.set_user_attr("std_score", float(std_score))
     
     return mean_score
+
+def log_trial(study, trial):
+    CSV_PATH = RESULTS_DIR / "xgb_trials.csv"
+
+    file_exists = os.path.exists(CSV_PATH)
+
+    with open(
+        CSV_PATH,
+        "a",
+        newline=""
+    ) as f:
+
+        writer = csv.DictWriter(
+            f,
+            fieldnames=[
+                "trial",
+                "state",
+                "value",
+                "duration",
+                "std_score",
+                "params"
+            ]
+        )
+
+        if not file_exists or os.path.getsize(CSV_PATH) == 0:
+            writer.writeheader()
+
+        writer.writerow({
+            "trial": trial.number,
+            "state": trial.state.name,
+            "value": trial.value,
+            "duration": trial.duration.total_seconds()
+                if trial.duration else None,
+            "std_score": trial.user_attrs.get("std_score"),
+            "params": json.dumps(trial.params)
+        })
+
+    print(
+        f"Trial {trial.number} completed | "
+        f"PR-AUC: {trial.value}",
+        flush=True
+    )

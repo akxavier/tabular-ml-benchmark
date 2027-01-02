@@ -10,3 +10,4 @@ The following baseline metrics were measured on the evaluation set.
 | Decision Tree       |     0.86 |      0.79 |   0.54 |     0.64 |  0.9008 | 0.7596 |
 | Random Forest       |     0.84 |      0.78 |   0.45 |     0.57 |  0.9013 | 0.7568 |
 | XGBoost             |     0.88 |      0.78 |   0.66 |     0.71 |  0.9281 | 0.8272 |
+| XGBoost Optimized   |     0.87 |      0.78 |   0.66 |     0.71 |  0.9284 | 0.8279 |
